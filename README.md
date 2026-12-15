@@ -77,3 +77,57 @@ Run the following command to create the database and import existing data:
 The database is stored locally in DATA/app.db and is excluded from GitHub for security.
 
 The application uses the app_model package to separate database operations, authentication and weather data management.
+
+## Week 11 — Streamlit Web Application
+
+The project now includes a Streamlit web interface that connects to the SQLite database.
+
+### Application Pages
+
+- **Home:** User registration and login.
+- **Data:** View, search, filter and download weather records.
+- **Dashboard:** Weather statistics and visualisations.
+- **Manage:** Add, update and delete weather records.
+
+### Features
+
+- Password hashing using bcrypt.
+- Session-based authentication.
+- Protected application pages.
+- SQLite database integration.
+- Interactive weather charts.
+- Data searching and filtering.
+- CSV downloads.
+- CRUD operations.
+
+### How to Run the Application
+
+Install the required libraries:
+
+`pip install -r requirements.txt`
+
+Collect weather data:
+
+`python fetch_data.py`
+
+Set up the database:
+
+`python load_data.py`
+
+Start the Streamlit application:
+
+`streamlit run main.py`
+
+The application can be accessed locally at http://localhost:8501.
+
+### Data Source
+
+Weather forecast data is obtained from the Open-Meteo API.
+
+### Limitations
+
+- The initial dataset contains seven days of hourly forecast data.
+- Forecast data may differ from actual weather observations.
+- The database is stored locally.
+- Weather data is not automatically refreshed in the database.
+- Authenticated users can manage the shared weather records.
