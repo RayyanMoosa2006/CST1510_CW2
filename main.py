@@ -42,6 +42,7 @@ if get_user():
     st.page_link("pages/1_Data.py", label="View weather data")
     st.page_link("pages/2_Dashboard.py", label="View dashboard")
     st.page_link("pages/3_Manage.py", label="Manage records")
+    st.page_link("pages/4_Ask_AI.py", label="Ask AI Assistant")
 
 
 else:

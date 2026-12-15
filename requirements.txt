@@ -1,7 +1,5 @@
 requests
 pandas
 bcrypt
-requests
-pandas
-bcrypt
 streamlit
+groq
