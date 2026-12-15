@@ -51,3 +51,29 @@ To run the authentication system:
 `python auth.py`
 
 User credentials are stored locally in DATA/users.txt and are excluded from the GitHub repository for security.
+
+## Week 10 — SQLite Database
+
+The application now uses an SQLite database to store user accounts and weather records.
+
+### Features
+
+- SQLite database connection
+- Separate users and weather records tables
+- Migration of existing CSV data into the database
+- Migration of existing user accounts
+- Secure password hashing using bcrypt
+- User registration and login using SQLite
+- Search, add, update and delete weather records
+- Parameterised SQL queries
+- Organised application model package
+
+### Database Setup
+
+Run the following command to create the database and import existing data:
+
+`python load_data.py`
+
+The database is stored locally in DATA/app.db and is excluded from GitHub for security.
+
+The application uses the app_model package to separate database operations, authentication and weather data management.
