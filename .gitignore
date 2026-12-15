@@ -3,3 +3,7 @@ __pycache__/
 DATA/users.txt
 DATA/app.db
 .env
+DATA/app.db-journal
+DATA/app.db-wal
+DATA/app.db-shm
+.DS_Store
