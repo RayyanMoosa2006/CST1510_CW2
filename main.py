@@ -1,6 +1,7 @@
 
 import streamlit as st
 
+from load_data import load_weather
 from app_model.db import get_connection
 from app_model.schema import create_tables
 from app_model.users import register, login
@@ -14,10 +15,14 @@ st.set_page_config(
 )
 
 
-# Create the database tables if needed
+# Initialise the database and weather dataset
 conn = get_connection()
-create_tables(conn)
-conn.close()
+
+try:
+    create_tables(conn)
+    load_weather(conn)
+finally:
+    conn.close()
 
 
 st.title("Dubai Weather Dashboard")
