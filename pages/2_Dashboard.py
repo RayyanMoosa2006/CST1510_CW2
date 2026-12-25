@@ -5,6 +5,7 @@ import pandas as pd
 from app_model.db import get_connection
 from app_model.records import get_records
 from app_model.session import require_login, show_sidebar
+from app_model.weather_analyzer import WeatherAnalyzer
 
 
 st.set_page_config(
@@ -53,13 +54,17 @@ selected_city = st.selectbox("Select city", cities)
 df = df[df["city"] == selected_city]
 
 
-# Calculate statistics
-average_temp = df["temperature"].mean()
-average_humidity = df["humidity"].mean()
-average_wind = df["wind_speed"].mean()
+# Create a WeatherAnalyzer object
+analyzer = WeatherAnalyzer(df)
 
-maximum_temp = df["temperature"].max()
-minimum_temp = df["temperature"].min()
+
+# Calculate statistics using class methods
+average_temp = analyzer.average_temperature()
+average_humidity = analyzer.average_humidity()
+average_wind = analyzer.average_wind_speed()
+
+maximum_temp = analyzer.highest_temperature()
+minimum_temp = analyzer.lowest_temperature()
 
 
 # Display the statistics
@@ -82,7 +87,7 @@ col3.metric(
 
 col4.metric(
     "Total Records",
-    len(df)
+    analyzer.total_records()
 )
 
 
@@ -129,9 +134,7 @@ st.line_chart(
 # Daily average temperature
 st.subheader("Average Daily Temperature")
 
-df["date"] = df["time"].dt.strftime("%Y-%m-%d")
-
-daily_temperature = df.groupby("date")["temperature"].mean()
+daily_temperature = analyzer.daily_average_temperature()
 
 st.bar_chart(daily_temperature)
 
