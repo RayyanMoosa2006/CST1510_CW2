@@ -4,66 +4,82 @@ import pandas as pd
 import os
 
 
-# Get weather data from the API
-def fetch_weather():
+class WeatherAPI:
 
-    url = "https://api.open-meteo.com/v1/forecast"
+    # Initialise the object
+    def __init__(self, city, latitude, longitude):
+        self.city = city
+        self.latitude = latitude
+        self.longitude = longitude
+        self.forecast_days = 7
+        self.url = "https://api.open-meteo.com/v1/forecast"
 
-    params = {
-        "latitude": 25.2048,
-        "longitude": 55.2708,
-        "hourly": "temperature_2m,relative_humidity_2m,wind_speed_10m",
-        "timezone": "Asia/Dubai",
-        "forecast_days": 7
-    }
+    # Get weather data from the API
+    def fetch_weather(self):
 
-    response = requests.get(url, params=params, timeout=30)
-    response.raise_for_status()
+        params = {
+            "latitude": self.latitude,
+            "longitude": self.longitude,
+            "hourly": "temperature_2m,relative_humidity_2m,wind_speed_10m",
+            "timezone": "Asia/Dubai",
+            "forecast_days": self.forecast_days
+        }
 
-    data = response.json()
+        response = requests.get(
+            self.url, params=params, timeout=30
+        )
 
-    return data["hourly"]
+        response.raise_for_status()
 
+        data = response.json()
 
-# Clean the weather data
-def clean_data(data):
+        return data["hourly"]
 
-    df = pd.DataFrame(data)
+    # Clean the weather data
+    def clean_data(self, data):
 
-    df = df.rename(columns={
-        "temperature_2m": "temperature",
-        "relative_humidity_2m": "humidity",
-        "wind_speed_10m": "wind_speed"
-    })
+        df = pd.DataFrame(data)
 
-    df["time"] = pd.to_datetime(df["time"])
+        df = df.rename(columns={
+            "temperature_2m": "temperature",
+            "relative_humidity_2m": "humidity",
+            "wind_speed_10m": "wind_speed"
+        })
 
-    df = df.dropna()
-    df = df.drop_duplicates()
+        df["time"] = pd.to_datetime(
+            df["time"], errors="coerce"
+        )
 
-    df["city"] = "Dubai"
+        df = df.dropna()
+        df = df.drop_duplicates()
 
-    return df
+        df["city"] = self.city
 
+        return df
 
-# Save the data
-def save_data(df):
+    # Save the data
+    def save_data(self, df):
 
-    os.makedirs("DATA", exist_ok=True)
+        os.makedirs("DATA", exist_ok=True)
 
-    df.to_csv("DATA/raw.csv", index=False)
+        df.to_csv("DATA/raw.csv", index=False)
 
-    print("Weather data saved successfully!")
-    print("Total records:", len(df))
+        print("Weather data saved successfully!")
+        print("Total records:", len(df))
 
 
 # Main program
 if __name__ == "__main__":
 
     try:
-        data = fetch_weather()
-        df = clean_data(data)
-        save_data(df)
+        weather = WeatherAPI("Dubai", 25.2048, 55.2708)
+
+        data = weather.fetch_weather()
+        df = weather.clean_data(data)
+        weather.save_data(df)
 
     except requests.exceptions.RequestException as error:
-        print("Error:", error)
+        print("API Error:", error)
+
+    except (KeyError, ValueError) as error:
+        print("Data Error:", error)
