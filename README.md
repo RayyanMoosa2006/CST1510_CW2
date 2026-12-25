@@ -7,6 +7,16 @@ The Dubai Weather Dashboard is a Python-based web application developed for CST1
 
 The application collects hourly weather forecast data from the Open-Meteo API and allows users to explore temperature, humidity and wind speed through an interactive dashboard.
 
+
+## Live Application
+
+The Dubai Weather Dashboard has been successfully deployed using Streamlit Community Cloud.
+
+**Application URL:** [Insert your deployed URL here](https://cst1510cw2-3ucns8k4bvl7gfvipjkfcs.streamlit.app/)
+
+Users can register an account, log in, explore weather forecasts, manage weather records and interact with the AI assistant directly through their web browser without installing Python locally.
+
+
 ## Features
 
 - User registration and secure login
