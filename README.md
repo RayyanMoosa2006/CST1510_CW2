@@ -238,9 +238,6 @@ ChatGPT was used during development for code suggestions,
 implementation guidance, refactoring, debugging and automated
 test development.
 
-The project should be reviewed and understood by the student
-in accordance with the university's generative AI policy.
-
 ## Author
 
 Rayyan Moosa
