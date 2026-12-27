@@ -12,7 +12,7 @@ The application collects hourly weather forecast data from the Open-Meteo API an
 
 The Dubai Weather Dashboard has been successfully deployed using Streamlit Community Cloud.
 
-**Application URL:** [Insert your deployed URL here](https://cst1510cw2-3ucns8k4bvl7gfvipjkfcs.streamlit.app/)
+**Application URL:** (https://cst1510cw2-3ucns8k4bvl7gfvipjkfcs.streamlit.app/)
 
 Users can register an account, log in, explore weather forecasts, manage weather records and interact with the AI assistant directly through their web browser without installing Python locally.
 
